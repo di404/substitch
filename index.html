@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="台词截图：第一张保留完整画面，其余只保留字幕，拼成一张长图。全部在本机浏览器处理。" />
     <title>台词截图</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='14' rx='3' fill='%230a84ff'/%3E%3Crect x='3' y='19' width='26' height='4' rx='2' fill='%23ffcc00'/%3E%3Crect x='3' y='25' width='26' height='4' rx='2' fill='%23ffcc00'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151c2c'/%3E%3Crect x='6' y='6' width='20' height='11' rx='2' fill='%2326324a'/%3E%3Crect x='10' y='14' width='12' height='2' rx='1' fill='%23ffcc00'/%3E%3Crect x='9' y='20' width='14' height='2' rx='1' fill='%23fff'/%3E%3Crect x='11' y='25' width='10' height='2' rx='1' fill='%23fff'/%3E%3C/svg%3E" />
   </head>
   <body>
     <header class="bar">
@@ -22,17 +22,38 @@
 
     <main>
       <section class="empty" id="empty">
-        <div class="empty-art" aria-hidden="true">
-          <div class="ea-full"><span></span></div>
-          <div class="ea-strip"><span></span></div>
-          <div class="ea-strip"><span></span></div>
-          <div class="ea-strip"><span class="short"></span></div>
-        </div>
+        <svg class="empty-art" viewBox="0 0 220 186" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b1220"/>
+              <stop offset="0.6" stop-color="#26324a"/>
+              <stop offset="1" stop-color="#3d4a66"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="0.72" cy="0.32" r="0.35">
+              <stop offset="0" stop-color="#f6d58e" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#f6d58e" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="card"><rect width="220" height="186" rx="16"/></clipPath>
+          </defs>
+          <g clip-path="url(#card)">
+            <rect width="220" height="120" fill="url(#sky)"/>
+            <rect width="220" height="120" fill="url(#glow)"/>
+            <circle cx="158" cy="38" r="13" fill="#f6e2b3"/>
+            <path d="M0 88 C40 68 70 74 104 82 S170 66 220 76 V120 H0Z" fill="#1b2438"/>
+            <path d="M0 98 C50 88 90 94 130 100 S190 92 220 96 V120 H0Z" fill="#111827"/>
+            <rect x="62" y="105.5" width="96" height="5" rx="2.5" fill="#fff"/>
+            <rect x="50" y="99" width="120" height="18" rx="5" fill="none" stroke="#ffcc00" stroke-width="2"/>
+            <rect y="120" width="220" height="22" fill="#161e2f"/>
+            <rect x="72" y="128.5" width="76" height="5" rx="2.5" fill="#fff"/>
+            <rect y="142" width="220" height="22" fill="#121a29"/>
+            <rect x="58" y="150.5" width="104" height="5" rx="2.5" fill="#fff"/>
+            <rect y="164" width="220" height="22" fill="#0e1522"/>
+            <rect x="84" y="172.5" width="52" height="5" rx="2.5" fill="#fff"/>
+          </g>
+        </svg>
         <h2>把台词截图拼成一张</h2>
-        <p>第一张保留画面，其余只留字幕。</p>
         <button class="pill large" data-action="add">选择图片</button>
         <button class="text" data-action="sample">看看示例</button>
-        <p class="fine">也可以直接拖进来或粘贴 · 图片不会离开你的设备</p>
       </section>
 
       <section class="board" aria-label="拼接结果">

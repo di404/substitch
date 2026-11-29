@@ -108,7 +108,7 @@ export function mountBoard(list: HTMLElement) {
         const vh = view.bottom - view.top;
         bandEl.style.top = `${((s.band.top - view.top) / vh) * 100}%`;
         bandEl.style.height = `${((s.band.bottom - s.band.top) / vh) * 100}%`;
-        bandEl.querySelector('.band-label')!.textContent = s.bandTouched ? '字幕区' : '字幕区 · 拖动对准';
+        bandEl.querySelector('.band-label')!.textContent = '字幕区';
       }
 
       const ak = `${i}|${s.frames.length}|${!!f.band}`;

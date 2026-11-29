@@ -9,12 +9,13 @@ const LINES = [
   '一言为定。',
 ];
 
+// 同一部片子的几个镜头：统一的夜色冷调，只在明暗和色相上轻微变化
 const SCENES: [string, string][] = [
-  ['#1d3557', '#e76f51'],
-  ['#264653', '#e9c46a'],
-  ['#3d405b', '#81b29a'],
-  ['#2b2d42', '#ef8354'],
-  ['#22223b', '#c9ada7'],
+  ['#0b1220', '#3d4a66'],
+  ['#0e1626', '#46566f'],
+  ['#121423', '#504a66'],
+  ['#0c171c', '#3b5560'],
+  ['#13121c', '#55485e'],
 ];
 
 /** 生成一组示例画面（带字幕），用于体验 */
@@ -34,7 +35,7 @@ export async function sampleFrames(): Promise<Frame[]> {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     // 远山与太阳，制造画面内容
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillStyle = 'rgba(246,226,179,0.9)';
     ctx.beginPath();
     ctx.arc(900 - i * 90, 220 + i * 18, 70, 0, Math.PI * 2);
     ctx.fill();
