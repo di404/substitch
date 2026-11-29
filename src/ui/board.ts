@@ -2,6 +2,7 @@ import { detectBand } from '../detect';
 import {
   clampBand,
   fullView,
+  isCover,
   getState,
   insertFrame,
   MIN_BAND,
@@ -54,7 +55,10 @@ export function mountBoard(list: HTMLElement) {
     const out: string[] = [];
     if (i === 0) out.push(btn('detect', icons.magic, '自动对准字幕'));
     if (i > 0 && f.band) out.push(btn('reset', icons.reset, '跟随统一字幕区'));
-    if (i > 0) out.push(btn('cover', icons.cover, '设为完整画面'));
+    if (i > 0)
+      out.push(
+        btn('cover', f.cover ? icons.subtitle : icons.cover, f.cover ? '改回台词' : '设为主图', f.cover ? 'class="on"' : ''),
+      );
     out.push(btn('up', icons.up, '上移', i === 0 ? 'disabled' : ''));
     out.push(btn('down', icons.down, '下移', i === n - 1 ? 'disabled' : ''));
     out.push(btn('del', icons.trash, '删除'));
@@ -79,9 +83,9 @@ export function mountBoard(list: HTMLElement) {
       const { el, canvas } = it;
       if (list.children[i] !== el) list.insertBefore(el, list.children[i] ?? null);
 
-      const first = i === 0;
+      const first = isCover(s.frames, i);
       const band = f.band ?? s.band;
-      const view = first ? fullView(f, s.band) : band;
+      const view = first ? fullView(f, band) : band;
       const sy = Math.round(view.top * f.height);
       const sh = Math.max(1, Math.round((view.bottom - view.top) * f.height));
       const h = Math.max(1, Math.round((W * sh) / f.width));
@@ -97,6 +101,7 @@ export function mountBoard(list: HTMLElement) {
       }
 
       el.classList.toggle('first', first);
+      el.classList.toggle('lead', i === 0);
       el.classList.toggle('strip', !first);
       el.classList.toggle('own', !first && !!f.band);
       el.classList.toggle('selected', s.selectedId === f.id);
@@ -109,13 +114,13 @@ export function mountBoard(list: HTMLElement) {
       shade.hidden = !first;
       if (first) {
         const vh = view.bottom - view.top;
-        bandEl.style.top = `${((s.band.top - view.top) / vh) * 100}%`;
-        bandEl.style.height = `${((s.band.bottom - s.band.top) / vh) * 100}%`;
-        shade.style.height = `${((s.band.top - view.top) / vh) * 100}%`;
+        bandEl.style.top = `${((band.top - view.top) / vh) * 100}%`;
+        bandEl.style.height = `${((band.bottom - band.top) / vh) * 100}%`;
+        shade.style.height = `${((band.top - view.top) / vh) * 100}%`;
         bandEl.querySelector('.band-label')!.textContent = '字幕区';
       }
 
-      const ak = `${i}|${s.frames.length}|${!!f.band}`;
+      const ak = `${i}|${s.frames.length}|${!!f.band}|${!!f.cover}`;
       if (ak !== it.actionsKey) {
         el.querySelector('.actions')!.innerHTML = actionButtons(s, f, i);
         it.actionsKey = ak;
@@ -163,7 +168,7 @@ export function mountBoard(list: HTMLElement) {
         moveFrame(id, i + 1);
         break;
       case 'cover':
-        moveFrame(id, 0);
+        updateFrame(id, { cover: !s.frames[i].cover });
         break;
       case 'reset':
         updateFrame(id, { band: undefined });
@@ -201,7 +206,7 @@ export function mountBoard(list: HTMLElement) {
     const s = getState();
     const f = s.frames.find((x) => x.id === id);
     if (!f) return;
-    const first = s.frames[0].id === id;
+    const first = isCover(s.frames, s.frames.indexOf(f));
     if (s.selectedId !== id) setState({ selectedId: id });
 
     let mode: Mode | null = null;
@@ -216,8 +221,8 @@ export function mountBoard(list: HTMLElement) {
     }
     if (!mode || e.button !== 0) return;
     const rect = itemEl.querySelector('canvas')!.getBoundingClientRect();
-    const start = first ? s.band : (f.band ?? s.band);
-    const view = first ? fullView(f, s.band) : start;
+    const start = f.band ?? s.band;
+    const view = first ? fullView(f, start) : start;
     const vh = view.bottom - view.top;
     const anchor = view.top + ((e.clientY - rect.top) / rect.height) * vh;
     drag = { mode, id, y0: e.clientY, start, anchor, fullH: (rect.width * f.height) / f.width, rect, view };
@@ -253,7 +258,10 @@ export function mountBoard(list: HTMLElement) {
       if (Math.abs(y - drag.anchor) < 0.01) return;
       b = { top: Math.min(y, drag.anchor), bottom: Math.max(y, drag.anchor) };
     }
-    setState({ band: clampBand(b), bandTouched: true });
+    // 主图有单独字幕区时只改它自己，否则改统一字幕区
+    const own = getState().frames.find((x) => x.id === drag!.id)?.band;
+    if (own) updateFrame(drag.id, { band: clampBand(b) });
+    else setState({ band: clampBand(b), bandTouched: true });
   });
 
   const end = () => {

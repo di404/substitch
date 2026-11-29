@@ -1,4 +1,4 @@
-import { fullView, type Band, type Frame } from './state';
+import { fullView, isCover, type Band, type Frame } from './state';
 
 export interface ComposeOptions {
   /** 目标输出宽度（像素），0 表示跟随第一张 */
@@ -38,7 +38,7 @@ function buildLayout(frames: Frame[], band: Band, width: number, separator: numb
     const v = fullView(frame, frame.band ?? band);
     let sy = Math.round(v.top * frame.height);
     let sh = Math.max(1, Math.round((v.bottom - v.top) * frame.height));
-    if (i > 0) {
+    if (!isCover(frames, i)) {
       const b = frame.band ?? band;
       sy = Math.round(b.top * frame.height);
       sh = Math.max(1, Math.round((b.bottom - b.top) * frame.height));

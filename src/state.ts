@@ -13,6 +13,8 @@ export interface Frame {
   thumb: string;
   /** 单张覆盖的字幕区；未设置时使用全局字幕区 */
   band?: Band;
+  /** 是否为主图（保留画面）；第一张永远是主图 */
+  cover?: boolean;
   /** 去掉上下黑边后的画面范围（比例） */
   content?: Band;
 }
@@ -110,6 +112,10 @@ export function selectedFrame(s: State = state): Frame | undefined {
 export function fullView(frame: Frame, band: Band): Band {
   const c = frame.content ?? { top: 0, bottom: 1 };
   return { top: Math.min(c.top, band.top), bottom: band.bottom };
+}
+
+export function isCover(frames: Frame[], i: number): boolean {
+  return i === 0 || !!frames[i]?.cover;
 }
 
 export function bandFor(frame: Frame, s: State = state): Band {

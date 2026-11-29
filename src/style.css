@@ -167,6 +167,7 @@ body.has-frames .board { display: block; }
   touch-action: none;
 }
 /* 字幕框以上的画面稍微压暗，突出字幕区（第一张在字幕区底边截断，下方无需遮罩） */
+.item.first:not(.lead) .shade { border-radius: 0; }
 .shade { position: absolute; left: 0; right: 0; top: 0; z-index: 2; background: rgba(0, 0, 0, 0.28); pointer-events: none; border-radius: 14px 14px 0 0; }
 .band-label {
   position: absolute; left: 50%; top: -38px; transform: translateX(-50%);
