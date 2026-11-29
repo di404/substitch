@@ -165,15 +165,13 @@ body.has-frames .board { display: block; }
   position: absolute; left: 0; right: 0; z-index: 3;
   border: 2px solid var(--yellow);
   border-radius: 4px;
-  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.28);
-  clip-path: inset(-100vmax 0 -100vmax 0);
   cursor: grab;
   touch-action: none;
 }
-.item.first { overflow: hidden; border-radius: 14px 14px 0 0; }
-.item.first:only-child { border-radius: 14px; }
+/* 字幕框以上的画面稍微压暗，突出字幕区（第一张在字幕区底边截断，下方无需遮罩） */
+.shade { position: absolute; left: 0; right: 0; top: 0; z-index: 2; background: rgba(0, 0, 0, 0.28); pointer-events: none; border-radius: 14px 14px 0 0; }
 .band-label {
-  position: absolute; left: 50%; top: -30px; transform: translateX(-50%);
+  position: absolute; left: 50%; top: -38px; transform: translateX(-50%);
   padding: 0 10px; height: 24px; line-height: 24px; border-radius: 999px;
   background: var(--yellow); color: #1d1d1f;
   font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none;
@@ -182,8 +180,8 @@ body.has-frames .board { display: block; }
   position: absolute; left: 0; right: 0; height: 28px; cursor: ns-resize; touch-action: none;
   display: grid; place-items: center;
 }
-.grip.top { top: -15px; }
-.grip.bottom { bottom: -15px; }
+.grip.top { top: -14px; }
+.grip.bottom { bottom: -14px; }
 .grip::before {
   content: ''; width: 36px; height: 6px; border-radius: 3px;
   background: var(--yellow); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
@@ -316,7 +314,7 @@ body.drop-active .drop-overlay { display: grid; }
 /* ---- 竖屏 / 手机 ---- */
 @media (max-width: 600px) {
   .board { margin-top: 12px; }
-  .items, .item:first-child canvas, .item.first { border-radius: 10px 10px 0 0; }
+  .item:first-child canvas, .shade { border-radius: 10px 10px 0 0; }
   .items { border-radius: 10px; }
   .item:last-child canvas { border-radius: 0 0 10px 10px; }
   .actions button { width: 44px; height: 44px; }
@@ -342,5 +340,3 @@ body.drop-active .drop-overlay { display: grid; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-/* 第一张在字幕区底边处裁断，底部把手放在框内侧，避免被裁掉 */
-.item.first .grip.bottom { bottom: -4px; height: 24px; align-items: end; padding-bottom: 6px; }

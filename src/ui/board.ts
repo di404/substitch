@@ -39,6 +39,7 @@ export function mountBoard(list: HTMLElement) {
     el.dataset.id = f.id;
     el.innerHTML = `
       <canvas></canvas>
+      <div class="shade" hidden></div>
       <div class="band" hidden><span class="band-label"></span><i class="grip top"></i><i class="grip bottom"></i></div>
       <i class="edge top" aria-hidden="true"><span></span></i>
       <i class="edge bottom" aria-hidden="true"><span></span></i>
@@ -104,10 +105,13 @@ export function mountBoard(list: HTMLElement) {
 
       const bandEl = el.querySelector<HTMLElement>('.band')!;
       bandEl.hidden = !first;
+      const shade = el.querySelector<HTMLElement>('.shade')!;
+      shade.hidden = !first;
       if (first) {
         const vh = view.bottom - view.top;
         bandEl.style.top = `${((s.band.top - view.top) / vh) * 100}%`;
         bandEl.style.height = `${((s.band.bottom - s.band.top) / vh) * 100}%`;
+        shade.style.height = `${((s.band.top - view.top) / vh) * 100}%`;
         bandEl.querySelector('.band-label')!.textContent = '字幕区';
       }
 
