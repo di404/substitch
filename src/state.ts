@@ -13,6 +13,8 @@ export interface Frame {
   thumb: string;
   /** 单张覆盖的字幕区；未设置时使用全局字幕区 */
   band?: Band;
+  /** 去掉上下黑边后的画面范围（比例） */
+  content?: Band;
 }
 
 export type OutputFormat = 'png' | 'jpeg';
@@ -102,6 +104,12 @@ export function subscribe(l: Listener): () => void {
 
 export function selectedFrame(s: State = state): Frame | undefined {
   return s.frames.find((f) => f.id === s.selectedId);
+}
+
+/** 完整画面实际显示的范围：去掉上下黑边，但一定保留字幕区 */
+export function fullView(frame: Frame, band: Band): Band {
+  const c = frame.content ?? { top: 0, bottom: 1 };
+  return { top: Math.min(c.top, band.top), bottom: Math.max(c.bottom, band.bottom) };
 }
 
 export function bandFor(frame: Frame, s: State = state): Band {

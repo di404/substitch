@@ -1,4 +1,4 @@
-import type { Band, Frame } from './state';
+import { fullView, type Band, type Frame } from './state';
 
 export interface ComposeOptions {
   /** 目标输出宽度（像素），0 表示跟随第一张 */
@@ -35,8 +35,9 @@ function buildLayout(frames: Frame[], band: Band, width: number, separator: numb
   let y = 0;
   frames.forEach((frame, i) => {
     const scale = width / frame.width;
-    let sy = 0;
-    let sh = frame.height;
+    const v = fullView(frame, frame.band ?? band);
+    let sy = Math.round(v.top * frame.height);
+    let sh = Math.max(1, Math.round((v.bottom - v.top) * frame.height));
     if (i > 0) {
       const b = frame.band ?? band;
       sy = Math.round(b.top * frame.height);

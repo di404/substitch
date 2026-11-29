@@ -1,6 +1,7 @@
 import { detectBand } from '../detect';
 import {
   clampBand,
+  fullView,
   getState,
   insertFrame,
   MIN_BAND,
@@ -79,8 +80,9 @@ export function mountBoard(list: HTMLElement) {
 
       const first = i === 0;
       const band = f.band ?? s.band;
-      const sy = first ? 0 : Math.round(band.top * f.height);
-      const sh = first ? f.height : Math.max(1, Math.round((band.bottom - band.top) * f.height));
+      const view = first ? fullView(f, s.band) : band;
+      const sy = Math.round(view.top * f.height);
+      const sh = Math.max(1, Math.round((view.bottom - view.top) * f.height));
       const h = Math.max(1, Math.round((W * sh) / f.width));
       const key = `${W}|${dpr}|${sy}|${sh}|${f.width}`;
       if (key !== it.key) {
@@ -103,8 +105,9 @@ export function mountBoard(list: HTMLElement) {
       const bandEl = el.querySelector<HTMLElement>('.band')!;
       bandEl.hidden = !first;
       if (first) {
-        bandEl.style.top = `${s.band.top * 100}%`;
-        bandEl.style.height = `${(s.band.bottom - s.band.top) * 100}%`;
+        const vh = view.bottom - view.top;
+        bandEl.style.top = `${((s.band.top - view.top) / vh) * 100}%`;
+        bandEl.style.height = `${((s.band.bottom - s.band.top) / vh) * 100}%`;
         bandEl.querySelector('.band-label')!.textContent = s.bandTouched ? '字幕区' : '字幕区 · 拖动对准';
       }
 
@@ -174,8 +177,16 @@ export function mountBoard(list: HTMLElement) {
 
   // ---------- 拖动 ----------
   type Mode = 'top' | 'bottom' | 'move' | 'draw' | 'edge-top' | 'edge-bottom';
-  let drag: { mode: Mode; id: string; y0: number; start: Band; anchor: number; fullH: number; rect: DOMRect } | null =
-    null;
+  let drag: {
+    mode: Mode;
+    id: string;
+    y0: number;
+    start: Band;
+    anchor: number;
+    fullH: number;
+    rect: DOMRect;
+    view: Band;
+  } | null = null;
 
   list.addEventListener('pointerdown', (e) => {
     const t = e.target as HTMLElement;
@@ -202,8 +213,10 @@ export function mountBoard(list: HTMLElement) {
     if (!mode || e.button !== 0) return;
     const rect = itemEl.querySelector('canvas')!.getBoundingClientRect();
     const start = first ? s.band : (f.band ?? s.band);
-    const anchor = (e.clientY - rect.top) / rect.height;
-    drag = { mode, id, y0: e.clientY, start, anchor, fullH: (rect.width * f.height) / f.width, rect };
+    const view = first ? fullView(f, s.band) : start;
+    const vh = view.bottom - view.top;
+    const anchor = view.top + ((e.clientY - rect.top) / rect.height) * vh;
+    drag = { mode, id, y0: e.clientY, start, anchor, fullH: (rect.width * f.height) / f.width, rect, view };
     list.setPointerCapture(e.pointerId);
     document.body.classList.add('dragging');
     e.preventDefault();
@@ -221,8 +234,10 @@ export function mountBoard(list: HTMLElement) {
       updateFrame(drag.id, { band: clampBand(b) });
       return;
     }
-    const y = Math.min(1, Math.max(0, (e.clientY - drag.rect.top) / drag.rect.height));
-    const dy = (e.clientY - drag.y0) / drag.rect.height;
+    // 坐标换算成整张原图的比例（第一张可能裁掉了黑边）
+    const vh = drag.view.bottom - drag.view.top;
+    const y = Math.min(1, Math.max(0, drag.view.top + ((e.clientY - drag.rect.top) / drag.rect.height) * vh));
+    const dy = ((e.clientY - drag.y0) / drag.rect.height) * vh;
     let b: Band;
     if (mode === 'top') b = { top: Math.min(start.top + dy, start.bottom - MIN_BAND), bottom: start.bottom };
     else if (mode === 'bottom') b = { top: start.top, bottom: Math.max(start.bottom + dy, start.top + MIN_BAND) };
