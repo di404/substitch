@@ -353,3 +353,5 @@ body.drop-active .drop-overlay { display: grid; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+/* 第一张在字幕区底边处裁断，底部把手放在框内侧，避免被裁掉 */
+.item.first .grip.bottom { bottom: -4px; height: 24px; align-items: end; padding-bottom: 6px; }

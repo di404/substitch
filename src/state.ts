@@ -106,10 +106,10 @@ export function selectedFrame(s: State = state): Frame | undefined {
   return s.frames.find((f) => f.id === s.selectedId);
 }
 
-/** 完整画面实际显示的范围：去掉上下黑边，但一定保留字幕区 */
+/** 第一张实际显示的范围：从画面顶部（去掉顶部黑边）到字幕区底边为止 */
 export function fullView(frame: Frame, band: Band): Band {
   const c = frame.content ?? { top: 0, bottom: 1 };
-  return { top: Math.min(c.top, band.top), bottom: Math.max(c.bottom, band.bottom) };
+  return { top: Math.min(c.top, band.top), bottom: band.bottom };
 }
 
 export function bandFor(frame: Frame, s: State = state): Band {
