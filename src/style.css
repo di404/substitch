@@ -133,9 +133,7 @@ main { padding: 0 max(16px, env(safe-area-inset-left, 0px)) calc(40px + env(safe
 body.has-frames .empty { display: none; }
 .empty h2 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; margin: 40px 0 32px; }
 .empty .text { margin-top: 10px; }
-.empty-art { width: 220px; height: auto; display: block; border-radius: 16px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22); }
-:root[data-theme='dark'] .empty-art { box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .empty-art { box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.12); } }
+.empty-art { width: 220px; height: auto; display: block; overflow: visible; filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.22)); }
 
 /* ---- 结果画布 ---- */
 .board { display: none; max-width: 720px; margin: 24px auto 0; }

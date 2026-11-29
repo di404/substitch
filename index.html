@@ -22,34 +22,32 @@
 
     <main>
       <section class="empty" id="empty">
-        <svg class="empty-art" viewBox="0 0 220 186" aria-hidden="true">
+        <svg class="empty-art" viewBox="0 0 220 194" aria-hidden="true">
           <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#0b1220"/>
-              <stop offset="0.6" stop-color="#26324a"/>
-              <stop offset="1" stop-color="#3d4a66"/>
-            </linearGradient>
-            <radialGradient id="glow" cx="0.72" cy="0.32" r="0.35">
-              <stop offset="0" stop-color="#f6d58e" stop-opacity="0.55"/>
-              <stop offset="1" stop-color="#f6d58e" stop-opacity="0"/>
-            </radialGradient>
-            <clipPath id="card"><rect width="220" height="186" rx="16"/></clipPath>
+            <linearGradient id="s0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="0.65" stop-color="#2a3650"/><stop offset="1" stop-color="#46536f"/></linearGradient>
+            <linearGradient id="s1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f4a52"/><stop offset="1" stop-color="#4f7068"/></linearGradient>
+            <linearGradient id="s2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3e3550"/><stop offset="1" stop-color="#6a5472"/></linearGradient>
+            <linearGradient id="s3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3a33"/><stop offset="1" stop-color="#7d5c48"/></linearGradient>
+            <radialGradient id="glow" cx="0.72" cy="0.3" r="0.4"><stop offset="0" stop-color="#f6d58e" stop-opacity="0.5"/><stop offset="1" stop-color="#f6d58e" stop-opacity="0"/></radialGradient>
+            <clipPath id="c0"><rect width="220" height="118" rx="12"/></clipPath>
           </defs>
-          <g clip-path="url(#card)">
-            <rect width="220" height="120" fill="url(#sky)"/>
-            <rect width="220" height="120" fill="url(#glow)"/>
-            <circle cx="158" cy="38" r="13" fill="#f6e2b3"/>
-            <path d="M0 88 C40 68 70 74 104 82 S170 66 220 76 V120 H0Z" fill="#1b2438"/>
-            <path d="M0 98 C50 88 90 94 130 100 S190 92 220 96 V120 H0Z" fill="#111827"/>
-            <rect x="62" y="105.5" width="96" height="5" rx="2.5" fill="#fff"/>
-            <rect x="50" y="99" width="120" height="18" rx="5" fill="none" stroke="#ffcc00" stroke-width="2"/>
-            <rect y="120" width="220" height="22" fill="#161e2f"/>
-            <rect x="72" y="128.5" width="76" height="5" rx="2.5" fill="#fff"/>
-            <rect y="142" width="220" height="22" fill="#121a29"/>
-            <rect x="58" y="150.5" width="104" height="5" rx="2.5" fill="#fff"/>
-            <rect y="164" width="220" height="22" fill="#0e1522"/>
-            <rect x="84" y="172.5" width="52" height="5" rx="2.5" fill="#fff"/>
+          <g clip-path="url(#c0)">
+            <rect width="220" height="118" fill="url(#s0)"/>
+            <rect width="220" height="118" fill="url(#glow)"/>
+            <circle cx="158" cy="36" r="13" fill="#f6e2b3"/>
+            <path d="M0 86 C40 66 70 72 104 80 S170 64 220 74 V118 H0Z" fill="#1d2740"/>
+            <path d="M0 96 C50 86 90 92 130 98 S190 90 220 94 V118 H0Z" fill="#121a2b"/>
+            <rect x="62" y="103.5" width="96" height="5" rx="2.5" fill="#fff"/>
           </g>
+          <rect x="0" y="122" width="220" height="20" rx="5" fill="url(#s1)"/>
+          <path d="M0 136 C40 130 80 134 120 138 S190 132 220 134 V137 Q220 142 215 142 H5 Q0 142 0 137Z" fill="#000" opacity="0.18"/>
+          <rect x="72" y="129.5" width="76" height="5" rx="2.5" fill="#fff"/>
+          <rect x="0" y="146" width="220" height="20" rx="5" fill="url(#s2)"/>
+          <circle cx="30" cy="150" r="9" fill="#000" opacity="0.15"/>
+          <rect x="58" y="153.5" width="104" height="5" rx="2.5" fill="#fff"/>
+          <rect x="0" y="170" width="220" height="24" rx="5" fill="url(#s3)"/>
+          <path d="M150 194 L170 176 L190 194Z" fill="#000" opacity="0.15"/>
+          <rect x="84" y="179.5" width="52" height="5" rx="2.5" fill="#fff"/>
         </svg>
         <h2>把台词截图拼成一张</h2>
         <button class="pill large" data-action="add">选择图片</button>
