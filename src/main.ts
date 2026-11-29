@@ -51,7 +51,6 @@ const loadSample = async () => {
 };
 
 $('#btn-add').addEventListener('click', addImages);
-$('#btn-video').addEventListener('click', addVideo);
 $('#btn-export').addEventListener('click', downloadImage);
 $('#btn-copy').addEventListener('click', copyImage);
 $('#btn-clear').addEventListener('click', () => {

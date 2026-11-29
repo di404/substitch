@@ -185,6 +185,8 @@ body.has-frames .empty { display: none; }
 .empty-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 24px 0 18px; }
 .empty-actions button { height: 38px; padding: 0 18px; }
 .hint { font-size: 12px; }
+.hint + .hint { margin-top: 6px; }
+button.link.inline { height: auto; padding: 0; font-size: inherit; }
 .empty-illus { width: 140px; margin: 0 auto; display: grid; gap: 4px; }
 .ei-full {
   height: 70px; border-radius: 6px;
@@ -349,6 +351,5 @@ body.drop-active .drop-overlay { display: grid; }
 }
 @media (max-width: 520px) {
   .top-actions button { padding: 0 10px; }
-  #btn-video { display: none; }
   .empty-card { padding: 28px 18px; }
 }

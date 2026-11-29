@@ -15,7 +15,6 @@
       </div>
       <div class="top-actions">
         <button id="btn-add" title="添加图片（也可以拖入或 Ctrl+V 粘贴）">＋ 添加图片</button>
-        <button id="btn-video" title="打开本地视频，截取字幕帧">从视频取帧</button>
         <span class="sep" aria-hidden="true"></span>
         <button id="btn-copy" class="needs-frames" title="复制到剪贴板">复制</button>
         <button id="btn-export" class="primary needs-frames" title="导出图片（Ctrl+S）">导出图片</button>
@@ -34,10 +33,10 @@
           <h2>把截图拖到这里</h2>
           <p>第一张保留完整画面，后面每张只保留字幕，自动拼成一张台词长图。</p>
           <div class="empty-actions">
-            <button class="primary" data-action="add">选择图片</button>
-            <button data-action="video">从视频取帧</button>
-            <button class="link" data-action="sample">试试示例</button>
+            <button class="primary" data-action="add">选择图片（可多选）</button>
+            <button data-action="sample">试试示例</button>
           </div>
+          <p class="hint">没有截图？也可以 <button class="link inline" data-action="video">从本地视频截帧</button></p>
           <p class="hint">支持拖入多张、<kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴截图 · 图片只在本机处理，不会上传</p>
         </div>
       </section>
