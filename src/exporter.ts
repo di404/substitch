@@ -57,7 +57,7 @@ export async function downloadImage() {
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
     }
-    toast(`已导出 ${canvas.width} × ${canvas.height}，${(blob.size / 1024 / 1024).toFixed(2)} MB`);
+    toast(`已保存 ${canvas.width} × ${canvas.height}`);
   } catch (e) {
     toast(String((e as Error).message || e), 'error');
   }
@@ -71,8 +71,8 @@ export async function copyImage() {
     // 传 Promise 可以兼容 Safari 对“用户手势”的要求
     const item = new ClipboardItem({ 'image/png': toBlob(canvas, 'image/png') });
     await navigator.clipboard.write([item]);
-    toast('已复制到剪贴板，可直接粘贴到聊天窗口');
+    toast('已复制，可以直接粘贴到聊天里');
   } catch {
-    toast('当前浏览器不允许复制图片，请使用“导出”下载', 'error', 3500);
+    toast('这个浏览器不支持复制图片，请用“保存图片”', 'error', 3500);
   }
 }

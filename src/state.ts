@@ -100,9 +100,8 @@ export function subscribe(l: Listener): () => void {
   return () => listeners.delete(l);
 }
 
-/** 当前选中的帧；未选中时为第一张 */
 export function selectedFrame(s: State = state): Frame | undefined {
-  return s.frames.find((f) => f.id === s.selectedId) ?? s.frames[0];
+  return s.frames.find((f) => f.id === s.selectedId);
 }
 
 export function bandFor(frame: Frame, s: State = state): Band {
@@ -114,19 +113,29 @@ export function bandFor(frame: Frame, s: State = state): Band {
 export function addFrames(frames: Frame[]) {
   setState((s) => ({
     frames: [...s.frames, ...frames],
-    selectedId: s.selectedId ?? frames[0]?.id ?? null,
+    selectedId: s.selectedId,
   }));
 }
 
-export function removeFrame(id: string) {
+/** 删除一张；返回被删的帧和位置，用于“撤销” */
+export function removeFrame(id: string): { frame: Frame; index: number } | null {
+  const index = state.frames.findIndex((f) => f.id === id);
+  if (index < 0) return null;
+  const frame = state.frames[index];
   setState((s) => {
-    const idx = s.frames.findIndex((f) => f.id === id);
-    if (idx < 0) return {};
     const frames = s.frames.filter((f) => f.id !== id);
-    s.frames[idx].bitmap.close();
     let selectedId = s.selectedId;
-    if (selectedId === id) selectedId = frames[Math.min(idx, frames.length - 1)]?.id ?? null;
+    if (selectedId === id) selectedId = null;
     return { frames, selectedId };
+  });
+  return { frame, index };
+}
+
+export function insertFrame(frame: Frame, index: number) {
+  setState((s) => {
+    const frames = [...s.frames];
+    frames.splice(Math.min(index, frames.length), 0, frame);
+    return { frames, selectedId: frame.id };
   });
 }
 

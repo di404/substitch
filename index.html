@@ -2,131 +2,79 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="台词截图：第一张保留完整画面，其余只保留字幕，拼成一张长图。全部在本机浏览器处理。" />
     <title>台词截图</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='14' rx='2' fill='%23f2b134'/%3E%3Crect x='3' y='20' width='26' height='4' rx='1' fill='%23888'/%3E%3Crect x='3' y='26' width='26' height='4' rx='1' fill='%23888'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='14' rx='3' fill='%230a84ff'/%3E%3Crect x='3' y='19' width='26' height='4' rx='2' fill='%23ffcc00'/%3E%3Crect x='3' y='25' width='26' height='4' rx='2' fill='%23ffcc00'/%3E%3C/svg%3E" />
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">
-        <span class="logo" aria-hidden="true"></span>
-        <h1>台词截图</h1>
-      </div>
-      <div class="top-actions">
-        <button id="btn-add" title="添加图片（也可以拖入或 Ctrl+V 粘贴）">＋ 添加图片</button>
-        <span class="sep" aria-hidden="true"></span>
-        <button id="btn-copy" class="needs-frames" title="复制到剪贴板">复制</button>
-        <button id="btn-export" class="primary needs-frames" title="导出图片（Ctrl+S）">导出图片</button>
+    <header class="bar">
+      <h1>台词截图</h1>
+      <div class="bar-actions">
+        <button id="btn-clear" class="text needs-frames">清空</button>
+        <button id="btn-add" class="text needs-frames">添加</button>
+        <button id="btn-export" class="pill needs-frames">导出</button>
       </div>
     </header>
 
-    <main class="app">
+    <main>
       <section class="empty" id="empty">
-        <div class="empty-card">
-          <div class="empty-illus" aria-hidden="true">
-            <div class="ei-full"></div>
-            <div class="ei-line"></div>
-            <div class="ei-line"></div>
-            <div class="ei-line short"></div>
-          </div>
-          <h2>把截图拖到这里</h2>
-          <p>第一张保留完整画面，后面每张只保留字幕，自动拼成一张台词长图。</p>
-          <div class="empty-actions">
-            <button class="primary" data-action="add">选择图片（可多选）</button>
-            <button data-action="sample">试试示例</button>
-          </div>
-          <p class="hint">没有截图？也可以 <button class="link inline" data-action="video">从本地视频截帧</button></p>
-          <p class="hint">支持拖入多张、<kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴截图 · 图片只在本机处理，不会上传</p>
+        <div class="empty-art" aria-hidden="true">
+          <div class="ea-full"><span></span></div>
+          <div class="ea-strip"><span></span></div>
+          <div class="ea-strip"><span></span></div>
+          <div class="ea-strip"><span class="short"></span></div>
         </div>
+        <h2>把台词截图拼成一张</h2>
+        <p>第一张保留画面，其余只留字幕。</p>
+        <button class="pill large" data-action="add">选择图片</button>
+        <button class="text" data-action="sample">看看示例</button>
+        <p class="fine">也可以直接拖进来或粘贴 · 图片不会离开你的设备</p>
       </section>
 
-      <aside class="pane pane-list" aria-label="图片列表">
-        <div class="pane-head">
-          <h3>图片 <span class="muted" id="frame-count"></span></h3>
-          <button class="icon-btn" id="btn-clear" title="清空全部">清空</button>
-        </div>
-        <ol class="thumbs" id="thumbs"></ol>
-        <p class="pane-foot muted">拖动可调整顺序</p>
-      </aside>
-
-      <section class="pane pane-editor" id="editor" aria-label="字幕区编辑">
-        <div class="editor-toolbar">
-          <p class="editor-caption"></p>
-          <div class="editor-tools">
-            <label class="check" title="这张图的字幕位置与其他不同时勾选">
-              <input type="checkbox" id="own-band" /> 单独调整这张
-            </label>
-            <button id="btn-detect" title="根据画面自动识别字幕位置">自动识别</button>
-            <button id="btn-reset-band" title="恢复默认字幕区">重置</button>
-          </div>
-        </div>
-        <div class="stage">
-          <div class="canvas-wrap">
-            <canvas></canvas>
-            <div class="band" tabindex="0" aria-label="字幕区，可用上下方向键移动">
-              <div class="handle top" aria-hidden="true"><span></span></div>
-              <span class="band-label"></span>
-              <div class="handle bottom" aria-hidden="true"><span></span></div>
-            </div>
-          </div>
-        </div>
-        <p class="editor-tip muted">拖动黄色框的上下边缘调整高度，拖动框内可整体移动，在框外按住拖动可重新框选</p>
+      <section class="board" aria-label="拼接结果">
+        <div class="items"></div>
+        <button class="add-more" data-action="add"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> 继续添加</button>
       </section>
-
-      <aside class="pane pane-preview" aria-label="预览与设置">
-        <div class="pane-head">
-          <h3>预览</h3>
-          <span class="preview-info muted"></span>
-        </div>
-        <div class="preview-box"><canvas></canvas></div>
-        <div class="settings">
-          <div class="row">
-            <label for="set-width">输出宽度</label>
-            <div class="ctrl">
-              <select id="set-width">
-                <option value="0">与第一张相同</option>
-                <option value="1080">1080 px</option>
-                <option value="720">720 px</option>
-                <option value="custom">自定义…</option>
-              </select>
-              <input id="set-width-custom" type="number" min="100" max="8000" step="10" hidden />
-            </div>
-          </div>
-          <div class="row">
-            <label for="set-sep">分隔线</label>
-            <div class="ctrl">
-              <select id="set-sep">
-                <option value="0">无</option>
-                <option value="1">1 px</option>
-                <option value="2">2 px</option>
-                <option value="4">4 px</option>
-                <option value="8">8 px</option>
-              </select>
-              <input id="set-sep-color" type="color" title="分隔线颜色" />
-            </div>
-          </div>
-          <div class="row">
-            <label for="set-format">格式</label>
-            <div class="ctrl">
-              <select id="set-format">
-                <option value="png">PNG（无损）</option>
-                <option value="jpeg">JPG（体积小）</option>
-              </select>
-            </div>
-          </div>
-          <div class="row row-quality" hidden>
-            <label for="set-quality">JPG 质量</label>
-            <div class="ctrl">
-              <input id="set-quality" type="range" min="50" max="100" step="1" />
-              <span id="quality-val" class="muted"></span>
-            </div>
-          </div>
-        </div>
-      </aside>
     </main>
 
-    <div class="drop-overlay" aria-hidden="true"><div>松开以添加图片或视频</div></div>
+    <dialog class="sheet" id="export-sheet" aria-labelledby="sheet-title">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <h3 id="sheet-title">导出</h3>
+      <p class="sheet-info"></p>
+      <div class="field">
+        <span>宽度</span>
+        <div class="seg" role="group" aria-label="宽度">
+          <button data-set="width" data-val="0">原图</button>
+          <button data-set="width" data-val="1080">1080</button>
+          <button data-set="width" data-val="720">720</button>
+        </div>
+      </div>
+      <div class="field">
+        <span>格式</span>
+        <div class="seg" role="group" aria-label="格式">
+          <button data-set="format" data-val="png">PNG</button>
+          <button data-set="format" data-val="jpeg">JPG</button>
+        </div>
+      </div>
+      <div class="field">
+        <span>分隔线</span>
+        <div class="seg" role="group" aria-label="分隔线">
+          <button data-set="sep" data-val="none">无</button>
+          <button data-set="sep" data-val="white">白</button>
+          <button data-set="sep" data-val="black">黑</button>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="pill secondary" data-do="copy">复制</button>
+        <button class="pill" data-do="save">保存图片</button>
+      </div>
+    </dialog>
+
+    <div class="drop-overlay" aria-hidden="true"><div>松开即可添加</div></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

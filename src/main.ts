@@ -1,29 +1,32 @@
 import './style.css';
 import { detectBand } from './detect';
-import { copyImage, downloadImage } from './exporter';
 import { filesFromDataTransfer, framesFromFiles, pickFiles } from './importer';
 import { sampleFrames } from './sample';
-import { addFrames, clearFrames, getState, removeFrame, selectedFrame, setState, subscribe, type Frame } from './state';
-import { mountEditor } from './ui/editor';
-import { mountPreview } from './ui/preview';
-import { mountThumbs } from './ui/thumbs';
+import { addFrames, getState, moveFrame, setState, subscribe, type Frame } from './state';
+import { mountBoard } from './ui/board';
+import { mountExportSheet } from './ui/exportSheet';
 import { toast } from './ui/toast';
 import { openVideoDialog } from './video';
+import { downloadImage } from './exporter';
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
-mountThumbs($('#thumbs'), $('#frame-count'));
-const editor = mountEditor($('#editor'));
-const preview = mountPreview($('.pane-preview'));
+const board = mountBoard($('.items'));
+const sheet = mountExportSheet($<HTMLDialogElement>('#export-sheet'));
 
 /** 新增图片后：若用户还没手动调整过字幕区，则自动识别一次 */
 function accept(frames: Frame[]) {
   if (!frames.length) return;
+  const wasEmpty = !getState().frames.length;
   addFrames(frames);
   const s = getState();
   if (!s.bandTouched) {
     const b = detectBand(s.frames);
     if (b) setState({ band: b });
+  }
+  if (!wasEmpty) {
+    toast(`已添加 ${frames.length} 张`);
+    requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
   }
 }
 
@@ -31,50 +34,56 @@ async function importFiles(files: File[]) {
   const videos = files.filter((f) => f.type.startsWith('video/'));
   const images = files.filter((f) => f.type.startsWith('image/'));
   if (!videos.length && !images.length) {
-    if (files.length) toast('只支持图片或视频文件', 'error');
+    if (files.length) toast('只支持图片（或视频）', 'error');
     return;
   }
   if (images.length) {
     const { frames, failed } = await framesFromFiles(images);
     accept(frames);
     if (failed.length) toast(`有 ${failed.length} 张图片无法读取`, 'error');
-    else if (frames.length > 1 || getState().frames.length > frames.length) toast(`已添加 ${frames.length} 张`);
   }
   if (videos.length) openVideoDialog(videos[0]);
 }
 
-const addImages = async () => importFiles(await pickFiles('image/*', true));
-const addVideo = async () => importFiles(await pickFiles('video/*', false));
-const loadSample = async () => {
-  setState({ bandTouched: false });
-  accept(await sampleFrames());
-};
+const add = async () => importFiles(await pickFiles('image/*,video/*', true));
 
-$('#btn-add').addEventListener('click', addImages);
-$('#btn-export').addEventListener('click', downloadImage);
-$('#btn-copy').addEventListener('click', copyImage);
-$('#btn-clear').addEventListener('click', () => {
-  if (getState().frames.length) clearFrames();
-});
-$('#empty').addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
   const act = (e.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action;
-  if (act === 'add') addImages();
-  else if (act === 'video') addVideo();
-  else if (act === 'sample') loadSample();
+  if (act === 'add') add();
+  else if (act === 'sample') {
+    setState({ bandTouched: false });
+    accept(await sampleFrames());
+  }
+});
+$('#btn-add').addEventListener('click', add);
+$('#btn-export').addEventListener('click', () => sheet.open());
+$('#btn-clear').addEventListener('click', () => {
+  const s = getState();
+  if (!s.frames.length) return;
+  const saved = s.frames;
+  setState({ frames: [], selectedId: null });
+  toast('已清空', 'info', 5000, {
+    label: '撤销',
+    run: () => setState({ frames: saved }),
+  });
+  // 5 秒后若没有撤销，释放内存
+  setTimeout(() => {
+    if (!getState().frames.some((f) => saved.includes(f))) saved.forEach((f) => f.bitmap.close());
+  }, 5500);
 });
 
-// ---- 拖放（整个窗口都是放置区）----
-let dragDepth = 0;
+// ---- 拖放：整个窗口都可以放 ----
+let depth = 0;
 const isFileDrag = (e: DragEvent) => !!e.dataTransfer && [...e.dataTransfer.types].includes('Files');
 window.addEventListener('dragenter', (e) => {
   if (!isFileDrag(e)) return;
-  dragDepth++;
+  depth++;
   document.body.classList.add('drop-active');
 });
 window.addEventListener('dragleave', (e) => {
   if (!isFileDrag(e)) return;
-  dragDepth = Math.max(0, dragDepth - 1);
-  if (!dragDepth) document.body.classList.remove('drop-active');
+  depth = Math.max(0, depth - 1);
+  if (!depth) document.body.classList.remove('drop-active');
 });
 window.addEventListener('dragover', (e) => {
   if (isFileDrag(e)) e.preventDefault();
@@ -82,12 +91,12 @@ window.addEventListener('dragover', (e) => {
 window.addEventListener('drop', (e) => {
   if (!isFileDrag(e)) return;
   e.preventDefault();
-  dragDepth = 0;
+  depth = 0;
   document.body.classList.remove('drop-active');
   importFiles(filesFromDataTransfer(e.dataTransfer));
 });
 
-// ---- 粘贴截图 ----
+// ---- 粘贴 ----
 window.addEventListener('paste', (e) => {
   const files = filesFromDataTransfer(e.clipboardData);
   if (files.length) {
@@ -106,32 +115,25 @@ window.addEventListener('keydown', (e) => {
     if (s.frames.length) downloadImage();
     return;
   }
-  if (!s.frames.length) return;
-  const cur = selectedFrame(s);
-  const idx = cur ? s.frames.indexOf(cur) : 0;
+  const i = s.frames.findIndex((f) => f.id === s.selectedId);
+  if (i < 0) return;
   if (e.key === 'Delete' || e.key === 'Backspace') {
-    if (cur) {
-      e.preventDefault();
-      removeFrame(cur.id);
-    }
-  } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !t.closest('.band')) {
     e.preventDefault();
-    const next = s.frames[Math.min(Math.max(idx + (e.key === 'ArrowDown' ? 1 : -1), 0), s.frames.length - 1)];
-    setState({ selectedId: next.id });
+    board.deleteWithUndo(s.frames[i].id);
+  } else if (e.key === 'Escape') {
+    setState({ selectedId: null });
+  } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && (e.altKey || e.metaKey)) {
+    e.preventDefault();
+    moveFrame(s.frames[i].id, i + (e.key === 'ArrowUp' ? -1 : 1));
   }
 });
 
-// ---- 空状态 / 有内容 切换 ----
-const syncEmpty = () => {
-  const has = getState().frames.length > 0;
-  const was = document.body.classList.contains('has-frames');
-  document.body.classList.toggle('has-frames', has);
-  if (has && !was) {
-    requestAnimationFrame(() => {
-      editor.refresh();
-      preview.refresh();
-    });
+// ---- 空状态切换 ----
+const sync = () => document.body.classList.toggle('has-frames', getState().frames.length > 0);
+subscribe((s, p) => {
+  if (s.frames !== p.frames) {
+    sync();
+    board.refresh();
   }
-};
-subscribe(syncEmpty);
-syncEmpty();
+});
+sync();
