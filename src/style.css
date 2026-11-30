@@ -156,7 +156,7 @@ body.has-frames .board { display: block; }
   pointer-events: none;
   z-index: 2;
 }
-.item.first.selected::after { box-shadow: none; }
+.item.lead.selected::after { box-shadow: none; }
 
 /* 第一张上的字幕框 */
 .band {
@@ -194,7 +194,7 @@ body.has-frames .board { display: block; }
 .edge.top { top: -14px; }
 .edge.bottom { bottom: -14px; }
 .edge span { width: 36px; height: 6px; border-radius: 3px; background: var(--blue); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
-.item.strip.selected .edge { display: grid; }
+.item.strip.selected .edge, .item.first:not(.lead).selected .edge.bottom { display: grid; }
 .item.strip.own:not(.selected)::before {
   content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blue); z-index: 2;
 }

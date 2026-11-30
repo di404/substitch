@@ -109,10 +109,12 @@ export function mountBoard(list: HTMLElement) {
       el.style.borderTop = sep ? `${sep}px solid ${s.settings.separatorColor}` : '';
 
       const bandEl = el.querySelector<HTMLElement>('.band')!;
-      bandEl.hidden = !first;
+      // 只有第一张显示字幕框；其他主图跟随它（选中后可拖底边单独调整）
+      const lead = i === 0;
+      bandEl.hidden = !lead;
       const shade = el.querySelector<HTMLElement>('.shade')!;
-      shade.hidden = !first;
-      if (first) {
+      shade.hidden = !lead;
+      if (lead) {
         const vh = view.bottom - view.top;
         bandEl.style.top = `${((band.top - view.top) / vh) * 100}%`;
         bandEl.style.height = `${((band.bottom - band.top) / vh) * 100}%`;
@@ -210,7 +212,7 @@ export function mountBoard(list: HTMLElement) {
     if (s.selectedId !== id) setState({ selectedId: id });
 
     let mode: Mode | null = null;
-    if (first) {
+    if (first && s.frames[0].id === id) {
       if (t.closest('.grip.top')) mode = 'top';
       else if (t.closest('.grip.bottom')) mode = 'bottom';
       else if (t.closest('.band')) mode = 'move';
