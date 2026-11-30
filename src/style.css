@@ -113,7 +113,7 @@ body:not(.has-frames) .needs-frames { display: none; }
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 0.5px solid var(--hair);
 }
-.bar h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.bar h1 { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .bar-actions { display: flex; align-items: center; gap: 4px; }
 #btn-clear { color: var(--ink-2); }
 
@@ -133,7 +133,8 @@ main { padding: 0 max(16px, env(safe-area-inset-left, 0px)) calc(40px + env(safe
 body.has-frames .empty { display: none; }
 .empty h2 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; margin: 40px 0 32px; }
 .empty .text { margin-top: 10px; }
-.empty-art { width: 220px; height: auto; display: block; overflow: visible; filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.22)); }
+.empty-art { width: 200px; height: auto; display: block; margin: -16px 0; }
+.bar .logo { width: 24px; height: 24px; display: block; }
 
 /* ---- 结果画布 ---- */
 .board { display: none; max-width: 720px; margin: 24px auto 0; }

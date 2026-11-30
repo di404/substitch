@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<clipPath id="c"><path d="M285.0,100.0 H739.0 C840.75,100.0 924.0,183.25 924.0,285.0 V739.0 C924.0,840.75 840.75,924.0 739.0,924.0 H285.0 C183.25,924.0 100.0,840.75 100.0,739.0 V285.0 C100.0,183.25 183.25,100.0 285.0,100.0Z"/></clipPath>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3FBF"/><stop offset="1" stop-color="#3E8BF2"/></linearGradient>
+<linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1747B5"/><stop offset="1" stop-color="#0E2F86"/></linearGradient>
+<linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F318F"/><stop offset="1" stop-color="#0A2263"/></linearGradient>
+<radialGradient id="sun" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#FBF3E1"/><stop offset="1" stop-color="#EBDDBF"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9C2" stop-opacity=".35"/><stop offset="1" stop-color="#FFE9C2" stop-opacity="0"/></radialGradient>
+<linearGradient id="iv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EFDC"/><stop offset="1" stop-color="#E9DCC0"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".12" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".28"/></filter>
+</defs>
+<g filter="url(#sh)"><path d="M285.0,100.0 H739.0 C840.75,100.0 924.0,183.25 924.0,285.0 V739.0 C924.0,840.75 840.75,924.0 739.0,924.0 H285.0 C183.25,924.0 100.0,840.75 100.0,739.0 V285.0 C100.0,183.25 183.25,100.0 285.0,100.0Z" fill="#121722"/></g>
+<g clip-path="url(#c)">
+<rect x="100.0" y="100.0" width="824" height="477.91999999999996" fill="url(#sky)"/>
+<circle cx="676.8" cy="272.0512" r="140.08" fill="url(#glow)"/>
+<circle cx="676.8" cy="272.0512" r="78.28" fill="url(#sun)"/>
+<path d="M90.0,444.10239999999993 C306.0,348.5184 512.0,386.75199999999995 610.88,472.7776 L610.88,577.92 L90.0,577.92Z" fill="url(#h1)"/>
+<path d="M347.2,577.92 C594.4,405.86879999999996 800.4,396.31039999999996 934.0,453.66079999999994 L934.0,577.92Z" fill="url(#h2)"/>
+<rect x="100.0" y="577.92" width="824" height="86.52" fill="#1B2130"/><rect x="100.0" y="664.44" width="824" height="86.52" fill="#131823"/><rect x="100.0" y="662.44" width="824" height="1.5" fill="#000" opacity=".22"/><rect x="100.0" y="664.44" width="824" height="1.5" fill="#fff" opacity=".10"/><rect x="100.0" y="750.96" width="824" height="86.52" fill="#1B2130"/><rect x="100.0" y="748.96" width="824" height="1.5" fill="#000" opacity=".22"/><rect x="100.0" y="750.96" width="824" height="1.5" fill="#fff" opacity=".10"/><rect x="100.0" y="837.48" width="824" height="86.52" fill="#131823"/><rect x="100.0" y="835.48" width="824" height="1.5" fill="#000" opacity=".22"/><rect x="100.0" y="837.48" width="824" height="1.5" fill="#fff" opacity=".10"/>
+<rect x="100.0" y="576.92" width="824" height="2" fill="#fff" opacity=".18"/>
+<rect x="306.00" y="609.07" width="412.00" height="24.23" rx="12.11" fill="url(#iv)"/><rect x="215.36" y="695.59" width="593.28" height="24.23" rx="12.11" fill="url(#iv)"/><rect x="380.16" y="782.11" width="263.68" height="24.23" rx="12.11" fill="url(#iv)"/><rect x="264.80" y="868.63" width="494.40" height="24.23" rx="12.11" fill="url(#iv)"/>
+<rect x="100.0" y="100.0" width="824" height="824" fill="url(#shade)"/>
+<rect x="100.0" y="100.0" width="824" height="824" fill="url(#gloss)"/>
+</g>
+<path d="M285.0,100.0 H739.0 C840.75,100.0 924.0,183.25 924.0,285.0 V739.0 C924.0,840.75 840.75,924.0 739.0,924.0 H285.0 C183.25,924.0 100.0,840.75 100.0,739.0 V285.0 C100.0,183.25 183.25,100.0 285.0,100.0Z" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>
+</svg>
